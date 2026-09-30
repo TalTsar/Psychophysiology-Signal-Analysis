@@ -107,11 +107,10 @@ def main():
         if config.runECG:
             print(f"Processing ECG for Subject {subject_id} idx {i}...")
 
-            clean_ecg = ProcessSignals.preprocess_hr_signal(hr_sig, fs)
+            from scipy.signal import savgol_filter
+            ecg_savgol = savgol_filter(hr_sig, 70, 2)
 
-            # if int(subject_id) in config.exclusions['GLOB']:
-            # freqs, psd, is_noisy, metrics = ProcessSignals.analyze_ecg_psd(clean_ecg, fs,True,
-            #                                                                min_kurtosis=3.5,hpr_thresh=.015)
+            clean_ecg = ProcessSignals.preprocess_hr_signal(hr_sig, fs)
 
             hr_rows = (GetExperimentMetrics.extract_experiment_metrics
                        (clean_ecg, triggers, fs, levels_dict, signal_type='HR'))
